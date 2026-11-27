@@ -2,332 +2,808 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f8f7f4" />
-  <title>ketik. — ruang tumbuh jemarimu</title>
-  <link rel="stylesheet" href="style.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f6fb">
+
+    <title>TypeMaster - Typing Practice</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" data-page="home">ketik<span>.</span></a>
-      <span class="brand-caption">ruang tumbuh jemarimu</span>
 
-      <nav class="main-nav" aria-label="Navigasi utama">
-        <button class="nav-link active" data-page="home">Beranda</button>
-        <button class="nav-link" data-page="practice">Latihan</button>
-        <button class="nav-link" data-page="progress">Progres</button>
-      </nav>
+<div class="app-shell">
 
-      <div class="top-actions">
-        <span class="streak-pill">✦ <b id="streakCount">7 hari beruntun</b></span>
-        <button class="button button-dark button-small" data-page="practice">
-          Mulai latihan ↗
-        </button>
-      </div>
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
 
-      <button class="mobile-menu" id="mobileMenu" aria-label="Buka navigasi">☰</button>
-    </header>
+        <a class="brand" href="#" data-page="home">
+            <span class="brand-mark">T</span>
+            <span>Type<span class="brand-light">Master</span></span>
+        </a>
 
-    <main>
-      <!-- BERANDA -->
-      <section class="page active" id="page-home">
-        <section class="hero-grid">
-          <div class="hero-copy">
-            <span class="eyebrow">RUANG UNTUK JADI LEBIH CEPAT</span>
-            <h1>Ide besar dimulai<br />dari ujung jari.</h1>
+        <div class="side-label">MENU</div>
 
-            <p class="hero-description">
-              Bangun ritme, tingkatkan akurasi, dan nikmati setiap ketukan.
-              Cukup satu menit untuk jadi lebih baik.
-            </p>
+        <nav class="nav-menu">
+            <button class="nav-link active" data-page="home">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </button>
 
-            <div class="hero-buttons">
-              <button class="button button-primary" data-page="practice">
-                Mulai latihan →
-              </button>
-              <button class="button button-white" data-page="progress">
-                Lihat progres ↗
-              </button>
+            <button class="nav-link" data-page="typing">
+                <span class="nav-icon">⌨</span>
+                Typing Test
+            </button>
+
+            <button class="nav-link" data-page="history">
+                <span class="nav-icon">◷</span>
+                Riwayat
+            </button>
+
+            <button class="nav-link" data-page="settings">
+                <span class="nav-icon">⚙</span>
+                Pengaturan
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="mini-card">
+                <div class="mini-card-icon">✦</div>
+
+                <strong>
+                    Latihan kecil,<br>
+                    kemajuan besar.
+                </strong>
+
+                <p>
+                    Konsisten berlatih untuk meningkatkan
+                    kemampuan mengetikmu.
+                </p>
+
+                <button class="mini-link" data-page="typing">
+                    Mulai latihan <span>→</span>
+                </button>
             </div>
 
-            <p class="micro-copy">Tanpa daftar. Langsung melaju.</p>
-          </div>
+            <div class="profile">
+                <div class="avatar">TM</div>
 
-          <div class="flow-card">
-            <span class="eyebrow">TEMUKAN FLOW-MU.</span>
-            <h2>Satu ketukan lebih dekat.</h2>
+                <div>
+                    <strong>Typing Learner</strong>
+                    <small>Member</small>
+                </div>
 
-            <div class="sample-typing">
-              <span>berani mencoba, terus bertumbuh</span><i></i>
+                <span class="profile-dots">•••</span>
             </div>
 
-            <div class="keyboard-art" aria-hidden="true">
-              <div class="key-row">
-                <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd><kbd>T</kbd>
-                <kbd>Y</kbd><kbd>U</kbd><kbd>I</kbd><kbd>O</kbd><kbd>P</kbd>
-              </div>
-              <div class="key-row indent">
-                <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd class="key-hot">F</kbd>
-                <kbd>G</kbd><kbd>H</kbd><kbd class="key-hot">J</kbd><kbd>K</kbd><kbd>L</kbd>
-              </div>
-              <div class="key-row indent-more">
-                <kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><kbd>B</kbd><kbd>N</kbd><kbd>M</kbd>
-              </div>
-              <div class="key-row">
-                <kbd class="space-key">space</kbd>
-              </div>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <button class="mobile-menu" id="mobileMenu">
+                ☰
+            </button>
+
+            <div class="breadcrumb">
+                Workspace
+                <span>/</span>
+                <strong id="breadcrumbTitle">Dashboard</strong>
             </div>
-          </div>
+
+            <div class="top-actions">
+
+                <span class="today-label" id="todayLabel"></span>
+
+                <button
+                    class="icon-button"
+                    id="themeToggle"
+                    aria-label="Ganti tema">
+                    ☾
+                </button>
+
+            </div>
+        </header>
+
+
+        <!-- =========================
+             DASHBOARD
+        ========================== -->
+        <section class="page active" id="page-home">
+
+            <div class="welcome-row">
+
+                <div>
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        TYPING WORKSPACE
+                    </div>
+
+                    <h1>
+                        Siap meningkatkan<br>
+                        <span class="gradient-text">
+                            kecepatan mengetik?
+                        </span>
+                    </h1>
+
+                    <p class="muted intro">
+                        Latihan sebentar setiap hari bisa membuatmu
+                        semakin cepat dan akurat.
+                    </p>
+
+                </div>
+
+                <div class="welcome-art">
+
+                    <div class="art-circle circle-one"></div>
+                    <div class="art-circle circle-two"></div>
+
+                    <div class="keyboard-art">
+                        <span>⌨</span>
+
+                        <small>
+                            TYPE<br>
+                            BETTER
+                        </small>
+                    </div>
+
+                    <div class="art-spark spark-one">✦</div>
+                    <div class="art-spark spark-two">＋</div>
+
+                </div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>WPM TERBAIK</span>
+                        <span class="stat-icon purple">⌁</span>
+                    </div>
+
+                    <div class="stat-value" id="bestWpm">
+                        0 <small>WPM</small>
+                    </div>
+
+                    <div class="stat-foot">
+                        Kecepatan tertinggimu
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>AKURASI TERAKHIR</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+
+                    <div class="stat-value" id="lastAccuracy">
+                        — <small>%</small>
+                    </div>
+
+                    <div class="stat-foot">
+                        Ketepatan saat latihan terakhir
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span>TOTAL LATIHAN</span>
+                        <span class="stat-icon orange">▤</span>
+                    </div>
+
+                    <div class="stat-value" id="totalTests">
+                        0 <small>kali</small>
+                    </div>
+
+                    <div class="stat-foot">
+                        Jumlah sesi yang tersimpan
+                    </div>
+
+                </article>
+
+            </div>
+
+
+            <!-- DASHBOARD CONTENT -->
+            <div class="content-grid">
+
+                <article class="panel start-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="section-kicker">
+                                MULAI SEKARANG
+                            </span>
+
+                            <h2>Uji kemampuan mengetikmu</h2>
+                        </div>
+
+                        <span class="pill pill-purple">
+                            Typing test
+                        </span>
+
+                    </div>
+
+                    <p class="muted">
+                        Ketik teks yang muncul sebelum waktu habis.
+                        Setelah selesai, lihat WPM dan akurasimu.
+                    </p>
+
+
+                    <div class="quick-options">
+
+                        <label>
+                            Durasi latihan
+
+                            <select id="homeDuration">
+                                <option value="30">30 detik</option>
+                                <option value="60">60 detik</option>
+                                <option value="120">120 detik</option>
+                            </select>
+                        </label>
+
+
+                        <label>
+                            Tingkat kesulitan
+
+                            <select id="homeDifficulty">
+                                <option value="easy">Mudah</option>
+                                <option value="medium" selected>
+                                    Menengah
+                                </option>
+                                <option value="hard">Sulit</option>
+                            </select>
+                        </label>
+
+                    </div>
+
+
+                    <button class="primary-button" id="homeStart">
+                        Mulai mengetik <span>→</span>
+                    </button>
+
+                </article>
+
+
+                <article class="panel tip-panel">
+
+                    <div class="tip-icon">✦</div>
+
+                    <span class="section-kicker">
+                        TIPS HARI INI
+                    </span>
+
+                    <h2>
+                        Utamakan akurasi, lalu kecepatan.
+                    </h2>
+
+                    <p class="muted">
+                        Biasakan posisi jari yang nyaman dan lihat
+                        teks di layar. Tidak perlu terburu-buru.
+                    </p>
+
+                    <div class="tip-progress">
+                        <span></span>
+                    </div>
+
+                    <small>Practice makes progress</small>
+
+                </article>
+
+            </div>
+
+
+            <!-- RECENT ACTIVITY -->
+            <article class="panel recent-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="section-kicker">
+                            AKTIVITAS
+                        </span>
+
+                        <h2>Latihan terbaru</h2>
+                    </div>
+
+                    <button class="text-button" data-page="history">
+                        Lihat semua →
+                    </button>
+
+                </div>
+
+                <div id="homeRecent" class="recent-list">
+
+                    <div class="empty-state compact">
+                        Belum ada latihan.
+                        Mulai latihan pertamamu!
+                    </div>
+
+                </div>
+
+            </article>
+
         </section>
 
-        <section class="summary-strip">
-          <div class="summary-item">
-            <span>KECEPATAN TERBAIK</span>
-            <strong><b id="homeBest">72</b> <small>WPM</small></strong>
-            <em>↑ 12 dari minggu lalu</em>
-          </div>
 
-          <div class="summary-item">
-            <span>AKURASI RATA-RATA</span>
-            <strong><b id="homeAccuracy">98</b> <small>%</small></strong>
-            <em>Teliti di setiap ketukan</em>
-          </div>
+        <!-- =========================
+             TYPING TEST
+        ========================== -->
+        <section class="page" id="page-typing">
 
-          <div class="summary-item">
-            <span>WAKTU LATIHAN</span>
-            <strong><b id="homeMinutes">24</b> <small>menit</small></strong>
-            <em>Investasi kecil, hasil besar</em>
-          </div>
+            <div class="page-heading">
 
-          <div class="summary-item">
-            <span>TARGET HARIAN</span>
-            <strong><b id="homeTarget">3 / 5</b> <small>latihan</small></strong>
-            <em>Dua langkah lagi, kamu bisa!</em>
-          </div>
+                <div>
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        PRACTICE MODE
+                    </div>
+
+                    <h1>
+                        Typing <span class="gradient-text">Test</span>
+                    </h1>
+
+                    <p class="muted">
+                        Fokus, ketik dengan tenang,
+                        dan lihat hasilnya.
+                    </p>
+
+                </div>
+
+                <span class="pill pill-green">
+                    <span class="live-dot"></span>
+                    Siap berlatih
+                </span>
+
+            </div>
+
+
+            <!-- TEST SETTINGS -->
+            <div class="test-toolbar panel">
+
+                <div class="toolbar-group">
+
+                    <label>
+                        Durasi
+
+                        <select id="testDuration">
+                            <option value="30">30 detik</option>
+                            <option value="60">60 detik</option>
+                            <option value="120">120 detik</option>
+                        </select>
+                    </label>
+
+
+                    <label>
+                        Kesulitan
+
+                        <select id="testDifficulty">
+                            <option value="easy">Mudah</option>
+                            <option value="medium" selected>
+                                Menengah
+                            </option>
+                            <option value="hard">Sulit</option>
+                        </select>
+                    </label>
+
+                </div>
+
+                <button class="secondary-button" id="refreshText">
+                    ↻ Ganti teks
+                </button>
+
+            </div>
+
+
+            <!-- LIVE STATISTICS -->
+            <div class="test-metrics">
+
+                <div class="metric-box">
+                    <span>TIME LEFT</span>
+                    <strong id="timerDisplay">30<span>s</span></strong>
+                </div>
+
+                <div class="metric-box">
+                    <span>WPM</span>
+                    <strong id="liveWpm">0</strong>
+                </div>
+
+                <div class="metric-box">
+                    <span>ACCURACY</span>
+                    <strong id="liveAccuracy">100<span>%</span></strong>
+                </div>
+
+                <div class="metric-box">
+                    <span>CHARACTERS</span>
+                    <strong id="charCount">0</strong>
+                </div>
+
+            </div>
+
+
+            <!-- TYPING AREA -->
+            <article class="panel typing-panel">
+
+                <div class="typing-panel-top">
+
+                    <div>
+
+                        <span class="section-kicker">
+                            KETIK TEKS BERIKUT
+                        </span>
+
+                        <p class="muted small">
+                            Klik area input, lalu mulai mengetik.
+                        </p>
+
+                    </div>
+
+                    <span class="keyboard-hint">
+                        ⌨ Typing area
+                    </span>
+
+                </div>
+
+
+                <div
+                    class="quote-box"
+                    id="quoteDisplay"
+                    aria-label="Teks yang harus diketik">
+                </div>
+
+
+                <textarea
+                    id="typingInput"
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    placeholder="Mulai mengetik di sini..."
+                    disabled
+                    aria-label="Ketik teks yang ditampilkan">
+                </textarea>
+
+
+                <div class="typing-footer">
+
+                    <span id="typingStatus">
+                        Tekan tombol Mulai untuk memulai timer.
+                    </span>
+
+                    <button
+                        class="primary-button small-button"
+                        id="startTest">
+                        Mulai tes <span>→</span>
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <div class="keyboard-note">
+                <span>⌘</span>
+                Tips: kamu bisa menekan
+                <strong>Alt + Enter</strong>
+                untuk memulai tes.
+            </div>
+
         </section>
 
-        <section class="rhythm-section">
-          <div class="section-heading">
-            <div>
-              <h2>Pilih ritmemu.</h2>
-              <p>Setiap mode, satu langkah maju.</p>
+
+        <!-- =========================
+             RESULT
+        ========================== -->
+        <section class="page" id="page-result">
+
+            <div class="page-heading">
+
+                <div>
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        SESSION COMPLETE
+                    </div>
+
+                    <h1>
+                        Hasil <span class="gradient-text">latihan</span>
+                    </h1>
+
+                    <p class="muted">
+                        Ini hasil dari sesi mengetikmu.
+                        Terus tingkatkan kemampuanmu!
+                    </p>
+
+                </div>
+
             </div>
-            <span class="step-label">01 — PILIH / 02 — KETIK / 03 — TUMBUH</span>
-          </div>
 
-          <div class="mode-grid">
-            <button class="mode-card mode-featured" data-mode="speed">
-              <span>01 <b>↗</b></span>
-              <h3>Tes kecepatan</h3>
-              <p>Seberapa cepat jemarimu hari ini?</p>
-              <small>60 detik · Bahasa Indonesia</small>
-            </button>
 
-            <button class="mode-card" data-mode="words">
-              <span>02 <b>↗</b></span>
-              <h3>Latihan kata</h3>
-              <p>Bangun fondasi, satu kata demi satu.</p>
-              <small>Kata sehari-hari · Pemula</small>
-            </button>
+            <article class="result-hero panel">
 
-            <button class="mode-card" data-mode="sentences">
-              <span>03 <b>↗</b></span>
-              <h3>Latihan kalimat</h3>
-              <p>Temukan ritme dalam setiap cerita.</p>
-              <small>Kalimat pendek · Menengah</small>
-            </button>
-          </div>
+                <div class="result-badge">✦</div>
+
+                <span class="section-kicker">
+                    HASIL LATIHANMU
+                </span>
+
+                <div class="result-wpm" id="resultWpm">
+                    0 <small>WPM</small>
+                </div>
+
+                <p class="muted">
+                    Words per minute
+                </p>
+
+
+                <div class="result-stats">
+
+                    <div>
+                        <strong id="resultAccuracy">0%</strong>
+                        <span>Akurasi</span>
+                    </div>
+
+                    <div>
+                        <strong id="resultCorrect">0</strong>
+                        <span>Karakter benar</span>
+                    </div>
+
+                    <div>
+                        <strong id="resultErrors">0</strong>
+                        <span>Kesalahan</span>
+                    </div>
+
+                    <div>
+                        <strong id="resultDuration">30s</strong>
+                        <span>Durasi</span>
+                    </div>
+
+                </div>
+
+
+                <div class="result-actions">
+
+                    <button class="primary-button" id="retryTest">
+                        Coba lagi <span>↻</span>
+                    </button>
+
+                    <button class="secondary-button" data-page="history">
+                        Lihat riwayat
+                    </button>
+
+                </div>
+
+            </article>
+
         </section>
-      </section>
 
-      <!-- LATIHAN -->
-      <section class="page" id="page-practice">
-        <button class="back-link" data-page="home">← Kembali ke beranda</button>
 
-        <div class="practice-heading">
-          <div>
-            <span class="eyebrow">LATIHAN HARI INI</span>
-            <h1>Temukan ritmemu.</h1>
-            <p>Rilekskan bahu. Biarkan jemarimu bercerita.</p>
-          </div>
+        <!-- =========================
+             HISTORY
+        ========================== -->
+        <section class="page" id="page-history">
 
-          <label class="mode-select-wrap">
-            Mode latihan
-            <select id="modeSelect">
-              <option value="speed">Tes kecepatan · 60 detik</option>
-              <option value="words">Latihan kata · 30 kata</option>
-              <option value="sentences">Latihan kalimat · 10 kalimat</option>
-            </select>
-          </label>
-        </div>
+            <div class="page-heading">
 
-        <div class="live-stats">
-          <div>
-            <strong id="timer">01:00</strong>
-            <span>WAKTU TERSISA</span>
-          </div>
-          <div>
-            <strong id="liveWpm">0</strong>
-            <span>KATA / MENIT</span>
-          </div>
-          <div>
-            <strong id="liveAccuracy">100%</strong>
-            <span>AKURASI</span>
-          </div>
-          <div>
-            <strong id="liveChars">0</strong>
-            <span>KATA SELESAI</span>
-          </div>
-        </div>
+                <div>
 
-        <div class="typing-panel">
-          <div class="typing-panel-top">
-            <span class="active-label"><i></i> LATIHAN AKTIF</span>
-            <span id="progressLabel">TES KECEPATAN</span>
-          </div>
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        YOUR PROGRESS
+                    </div>
 
-          <div class="prompt-area" id="promptArea" aria-label="Teks latihan"></div>
+                    <h1>
+                        Riwayat <span class="gradient-text">latihan</span>
+                    </h1>
 
-          <div class="progress-track">
-            <div id="progressBar"></div>
-          </div>
-        </div>
+                    <p class="muted">
+                        Pantau hasil latihan yang tersimpan
+                        di perangkat ini.
+                    </p>
 
-        <p class="typing-hint">
-          Jaga akurasi dulu. Kecepatan akan mengikuti.
-        </p>
+                </div>
 
-        <div class="keyboard-live" id="keyboardLive" aria-label="Ilustrasi keyboard">
-          <div class="key-row">
-            <kbd>Q</kbd><kbd>W</kbd><kbd>E</kbd><kbd>R</kbd><kbd>T</kbd>
-            <kbd>Y</kbd><kbd>U</kbd><kbd>I</kbd><kbd>O</kbd><kbd>P</kbd>
-          </div>
-          <div class="key-row indent">
-            <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd><kbd>G</kbd>
-            <kbd>H</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd>
-          </div>
-          <div class="key-row indent-more">
-            <kbd>Z</kbd><kbd>X</kbd><kbd>C</kbd><kbd>V</kbd><kbd>B</kbd><kbd>N</kbd><kbd>M</kbd>
-          </div>
-          <div class="key-row">
-            <kbd class="space-key">space</kbd>
-          </div>
-        </div>
+                <button class="secondary-button" id="clearHistory">
+                    Hapus riwayat
+                </button>
 
-        <div class="practice-bottom">
-          <span>Pratinjau alur · Gunakan tombol di papan untuk melihat progres ketikanmu.</span>
-          <div>
-            <button class="button button-white" id="restartBtn">↻ Ulangi</button>
-            <button class="button button-primary" id="finishBtn">
-              Selesaikan simulasi →
-            </button>
-          </div>
-        </div>
-
-        <input
-          id="typingInput"
-          class="typing-input"
-          type="text"
-          autocomplete="off"
-          autocapitalize="off"
-          spellcheck="false"
-          aria-label="Ketik teks latihan di sini"
-        />
-      </section>
-
-      <!-- PROGRES / HASIL -->
-      <section class="page" id="page-progress">
-        <button class="back-link" data-page="home">← Kembali ke beranda</button>
-
-        <div class="results-heading">
-          <div>
-            <span class="eyebrow">JEJAK KECIL, LANGKAH LEBIH JAUH</span>
-            <h1>Jemarimu makin jago.</h1>
-            <p>Latihan 60 detik selesai. Rayakan progres kecilmu hari ini.</p>
-          </div>
-          <button class="button button-primary" data-page="practice">
-            Latihan lagi →
-          </button>
-        </div>
-
-        <div class="results-grid">
-          <div class="score-card">
-            <span class="score-tag">✦ REKOR PRIBADI</span>
-            <strong id="resultWpm">72</strong>
-            <span class="score-unit">KATA PER MENIT</span>
-            <div class="score-divider"></div>
-            <b id="resultDelta">+12 WPM</b>
-            <p>Lebih cepat dari minggu lalu. Konsistensimu mulai terasa.</p>
-          </div>
-
-          <div class="result-main">
-            <div class="mini-stat-grid">
-              <div class="mini-stat">
-                <strong id="resultAccuracy">98%</strong>
-                <span>AKURASI</span>
-                <small id="resultCorrect">753 benar · 7 salah</small>
-              </div>
-
-              <div class="mini-stat">
-                <strong id="resultTime">60</strong>
-                <span>DETIK</span>
-                <small>Waktu latihan</small>
-              </div>
-
-              <div class="mini-stat">
-                <strong id="resultChars">360</strong>
-                <span>KARAKTER</span>
-                <small>Total ketukan</small>
-              </div>
             </div>
 
-            <div class="chart-card">
-              <div class="chart-title">
-                <b>Ritme sepanjang sesi</b>
-                <span>● Kecepatan (WPM)</span>
-              </div>
-              <div class="chart-bars" id="chartBars" aria-label="Grafik kecepatan mengetik"></div>
-              <div class="chart-axis">
-                <span>0s</span><span>15s</span><span>30s</span><span>45s</span><span>60s</span>
-              </div>
+
+            <article class="panel history-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <span class="section-kicker">
+                            REKAP SESI
+                        </span>
+
+                        <h2>Semua latihan</h2>
+                    </div>
+
+                    <span class="pill pill-purple" id="historyCount">
+                        0 sesi
+                    </span>
+
+                </div>
+
+
+                <div id="historyList" class="history-list">
+
+                    <div class="empty-state">
+                        Belum ada riwayat latihan.
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- =========================
+             SETTINGS
+        ========================== -->
+        <section class="page" id="page-settings">
+
+            <div class="page-heading">
+
+                <div>
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        PERSONALIZE
+                    </div>
+
+                    <h1>Pengaturan</h1>
+
+                    <p class="muted">
+                        Atur pengalaman latihan sesuai kenyamananmu.
+                    </p>
+
+                </div>
+
             </div>
-          </div>
-        </div>
 
-        <div class="insight-banner">
-          <b>CATATAN KECIL</b>
-          <span id="insightText">
-            Kecepatanmu naik. Sekarang, pertahankan akurasi di atas 98%.
-          </span>
-          <small>Pelan itu boleh. Berhenti jangan.</small>
-        </div>
 
-        <div class="next-step">
-          <div>
-            <b>Sedikit lagi, target tercapai.</b>
-            <p id="sessionMessage">
-              4 dari 5 latihan hari ini. Satu sesi lagi untuk dirimu yang lebih baik.
-            </p>
-          </div>
-          <div class="dots">
-            <i>✓</i><i>✓</i><i>✓</i><i>✓</i><i>5</i>
-          </div>
-          <button class="button button-white" data-page="home">
-            Kembali ke beranda →
-          </button>
-        </div>
-      </section>
+            <article class="panel settings-panel">
+
+                <div class="setting-row">
+
+                    <div>
+                        <strong>Tema tampilan</strong>
+
+                        <p class="muted">
+                            Pilih tampilan terang atau gelap.
+                        </p>
+                    </div>
+
+                    <button class="secondary-button" id="settingsTheme">
+                        Ganti tema ☾
+                    </button>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div>
+                        <strong>Durasi default</strong>
+
+                        <p class="muted">
+                            Durasi yang digunakan saat membuka tes.
+                        </p>
+                    </div>
+
+                    <select id="defaultDuration">
+                        <option value="30">30 detik</option>
+                        <option value="60">60 detik</option>
+                        <option value="120">120 detik</option>
+                    </select>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div>
+                        <strong>Efek suara</strong>
+
+                        <p class="muted">
+                            Aktifkan bunyi singkat saat tes selesai.
+                        </p>
+                    </div>
+
+                    <label class="switch">
+                        <input type="checkbox" id="soundToggle">
+                        <span class="slider"></span>
+                    </label>
+
+                </div>
+
+
+                <div class="setting-row">
+
+                    <div>
+                        <strong>Data latihan</strong>
+
+                        <p class="muted">
+                            Hasil latihan disimpan secara lokal di browser.
+                        </p>
+                    </div>
+
+                    <span class="pill pill-green">
+                        Local storage
+                    </span>
+
+                </div>
+
+            </article>
+
+
+            <div class="about-note">
+                TypeMaster
+                <span>•</span>
+                Typing practice made simple.
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <span>© 2026 TypeMaster</span>
+
+            <span>
+                Belajar mengetik, selangkah lebih baik.
+            </span>
+
+        </footer>
+
     </main>
 
-    <footer>
-      <span>© 2026 ketik. &nbsp;Sedikit latihan, banyak kemajuan.</span>
-      <span>Dibuat untuk jemari yang ingin melaju.</span>
-    </footer>
-  </div>
+</div>
 
-  <div class="toast" id="toast" role="status"></div>
-  <script src="script.js"></script>
+
+<!-- NOTIFICATION -->
+<div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite">
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
 </body>
 </html>
